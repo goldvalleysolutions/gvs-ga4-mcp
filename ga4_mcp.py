@@ -42,7 +42,7 @@ READ_ONLY_ANNOTATIONS = ToolAnnotations(
 
 PROPERTY_ID_ENV_VAR = "GA4_PROPERTY_ID"
 DEFAULT_ROW_LIMIT = 20
-CONVERSION_EVENT_NAMES = ["form_submission", "cta_click", "project_click", "scroll_depth"]
+CONVERSION_EVENT_NAMES = ["cta_click", "project_click", "scroll_depth"]
 
 
 class ResponseFormat(str, Enum):
@@ -134,7 +134,7 @@ class ConversionSummaryInput(BaseModel):
     event_names: Optional[List[str]] = Field(
         default=None,
         description=(
-            "Specific GA4 event names to summarize (e.g. ['form_submission', 'cta_click']). "
+            "Specific GA4 event names to summarize (e.g. ['cta_click', 'project_click']). "
             "Defaults to the site's tracked engagement/conversion events if omitted."
         ),
         max_length=20,
@@ -345,7 +345,7 @@ async def ga4_traffic_sources(params: TrafficSourcesInput) -> str:
     annotations=READ_ONLY_ANNOTATIONS,
 )
 async def ga4_conversion_summary(params: ConversionSummaryInput) -> str:
-    """Summarize counts for key custom events (form submissions, CTA clicks, project clicks, scroll depth).
+    """Summarize counts for key custom events (CTA clicks, project clicks, scroll depth).
 
     These correspond to the custom GA4 events tracked on goldvalleysolutions.com
     (see frontend/src/assets/js/analytics.js and contact.js). Use this to see
@@ -354,7 +354,7 @@ async def ga4_conversion_summary(params: ConversionSummaryInput) -> str:
 
     Args:
         params (ConversionSummaryInput): start_date, end_date, event_names
-            (defaults to ['form_submission', 'cta_click', 'project_click', 'scroll_depth']),
+            (defaults to ['cta_click', 'project_click', 'scroll_depth']),
             response_format.
 
     Returns:

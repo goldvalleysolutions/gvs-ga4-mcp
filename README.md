@@ -15,7 +15,7 @@ Built for goldvalleysolutions.com, but works for any GA4 property.
 - **ga4_traffic_overview** — sessions, active users, new users, engaged sessions, engagement rate for a date range.
 - **ga4_top_pages** — top pages by views.
 - **ga4_traffic_sources** — sessions broken down by channel (organic search, direct, referral, social, etc.).
-- **ga4_conversion_summary** — counts for custom events (`form_submission`, `cta_click`, `project_click`, `scroll_depth` by default).
+- **ga4_conversion_summary** — counts for custom events (`cta_click`, `project_click`, `scroll_depth` by default).
 - **ga4_run_report** — flexible escape hatch: any GA4 dimensions + metrics combination.
 
 All tools are read-only (no data is ever modified) and accept `start_date`/`end_date` as `YYYY-MM-DD` or GA4 relative keywords (`today`, `7daysAgo`, `28daysAgo`, etc.), plus a `response_format` of `markdown` or `json`.
