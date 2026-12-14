@@ -42,7 +42,7 @@ cp .env.example .env
 
 ## Run it / connect it to Claude
 
-For local/stdio use (Claude Desktop, Claude Code, Cowork), add it as an MCP server pointing at:
+For local/stdio use (Claude Desktop, Claude Code), add it as an MCP server pointing at:
 
 ```
 python3 /absolute/path/to/ga4_mcp.py
